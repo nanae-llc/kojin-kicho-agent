@@ -1,0 +1,13 @@
+# 利用者のデータは公開しない
+data/*
+!data/.gitkeep
+inbox/*
+!inbox/.gitkeep
+archive/
+.env
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.csv
