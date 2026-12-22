@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>個人事業主の記帳エージェント｜Claude Code × freee会計（無料）</title>
+<meta name="description" content="個人事業主向けの無料のAIエージェント。Claude Code と freee会計で、資料の整理・記帳・チェックから確定申告の準備までを進めます。">
+<meta property="og:title" content="個人事業主の記帳エージェント（無料）">
+<meta property="og:description" content="資料の整理・記帳・チェックから確定申告の準備まで。Claude Code × freee会計。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+  :root {
+    --ink:#1F2D3A; --sub:#4E5D6B; --line:#DCE3E8; --bg:#F7F8F6; --card:#FFFFFF;
+    --accent:#1F7A5C; --accent-soft:#E6F2EC; --warn:#8A5A00; --warn-soft:#FFF4DC;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Noto Sans JP', system-ui, -apple-system, 'Hiragino Sans', sans-serif; color:var(--ink); background:var(--bg); line-height:1.8; }
+  a { color:var(--accent); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+  header.hero { background:var(--card); border-bottom:1px solid var(--line); padding:72px 0 64px; }
+  .badge { display:inline-block; font-size:14px; font-weight:700; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:4px 14px; margin-bottom:16px; }
+  h1 { font-size:clamp(28px, 5vw, 44px); line-height:1.35; margin:0 0 16px; }
+  .lead { font-size:18px; color:var(--sub); margin:0 0 32px; max-width:720px; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:8px; font-weight:700; text-decoration:none; }
+  .btn.primary { background:var(--accent); color:#FFFFFF; }
+  .btn.ghost { border:2px solid var(--accent); color:var(--accent); }
+  section { padding:56px 0; }
+  h2 { font-size:clamp(22px, 3.5vw, 30px); margin:0 0 24px; }
+  h3 { font-size:18px; margin:0 0 8px; }
+  p { margin:0 0 12px; }
+  .flow { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; counter-reset:step; }
+  .flow li { background:var(--card); border:1px solid var(--line); border-top:5px solid var(--accent); border-radius:10px; padding:18px; position:relative; }
+  .flow li::before { counter-increment:step; content:counter(step); display:block; font-size:28px; font-weight:700; color:var(--accent); line-height:1; margin-bottom:8px; }
+  .flow li.season { border-top-color:#8FA9A0; }
+  .flow .when { font-size:13px; color:var(--sub); font-weight:700; }
+  .flow p { font-size:15px; color:var(--sub); margin:0; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px; }
+  .card ul { margin:0; padding-left:1.2em; }
+  .card li { margin-bottom:6px; }
+  .card.no { background:var(--warn-soft); border-color:#F0DDB0; }
+  .card.no h3 { color:var(--warn); }
+  ol.steps { margin:0; padding-left:1.4em; }
+  ol.steps li { margin-bottom:12px; }
+  code { font-family:ui-monospace, 'SFMono-Regular', Menlo, monospace; background:#EEF1F3; padding:2px 6px; border-radius:4px; font-size:0.92em; }
+  pre { background:#1F2D3A; color:#E9EEF2; padding:16px; border-radius:8px; overflow-x:auto; font-size:14px; line-height:1.6; }
+  pre code { background:none; padding:0; color:inherit; }
+  .notice { background:var(--warn-soft); border:1px solid #F0DDB0; border-radius:10px; padding:24px; }
+  .notice h2 { color:var(--warn); font-size:22px; }
+  .notice ul { margin:0; padding-left:1.2em; }
+  .alt { background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  footer { padding:40px 0; color:var(--sub); font-size:14px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">無料・オープンソース</span>
+    <h1>個人事業主の記帳を、<br>AIと一緒に毎月かたづける。</h1>
+    <p class="lead">Claude Code と freee会計で、資料の整理・記帳・チェックから確定申告の準備までを進めるエージェントです。登録は毎回あなたが承認し、税務の判断が必要なところは「確認事項」としてまとめます。</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/[ユーザー名]/kojin-kicho-agent">GitHub で見る</a>
+      <a class="btn ghost" href="#start">はじめ方</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>毎月の記帳は、3つの段階で進めます</h2>
+    <ol class="flow">
+      <li><span class="when">毎月</span><h3>資料収集・整理</h3><p>口座・カードの同期を確認。領収書や請求書を読み取って整理し、台帳に載せます。足りない資料もお知らせします。</p></li>
+      <li><span class="when">毎月</span><h3>記帳</h3><p>台帳と明細から仕訳案を作ります。あなたが承認したものだけ freee に登録します。</p></li>
+      <li><span class="when">毎月</span><h3>チェック</h3><p>残高の一致、もれ・重複、科目のゆれなどを点検し、直し方を提案します。</p></li>
+      <li class="season"><span class="when">12月〜1月</span><h3>年末の整理</h3><p>固定資産・家事按分・売掛金などの確認リストを作ります。</p></li>
+      <li class="season"><span class="when">2月〜3月</span><h3>確定申告の準備</h3><p>控除の資料の一覧と、申告書に入る前の点検をします。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>できること・しないこと</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>できること</h3>
+        <ul>
+          <li>領収書・請求書の写真から、日付・相手先・金額を読み取る</li>
+          <li>銀行・カードの明細から、根拠つきの仕訳案を作る</li>
+          <li>承認された仕訳を freee に登録し、資料を添付する</li>
+          <li>くり返す取引を、freee の自動登録ルールにする提案</li>
+          <li>毎月の点検と、進み具合の記録（途中から再開できます）</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>しないこと</h3>
+        <ul>
+          <li>税務の判断（経費にできるか、家事按分の割合、控除を使えるか など）</li>
+          <li>あなたの承認なしの登録・変更</li>
+          <li>freee の取引の削除</li>
+          <li>確定申告書の提出（提出はご自身で freee または e-Tax から）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2>はじめ方</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>必要なもの</h3>
+        <ul>
+          <li>Claude の有料プラン（Claude Code が使えるもの）</li>
+          <li>freee会計（個人事業主向けプラン）</li>
+          <li>freee の MCP サーバー（freee 公式の <code>freee-mcp</code>）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3ステップ</h3>
+        <ol class="steps">
+          <li>リポジトリを自分の PC に複製する</li>
+          <li>freee の MCP サーバーを設定する（<a href="https://github.com/[ユーザー名]/kojin-kicho-agent/blob/main/docs/setup.md">設定の手順</a>）</li>
+          <li>Claude Code をそのフォルダで開き、「初期設定して」と話しかける</li>
+        </ol>
+      </div>
+    </div>
+<pre><code>git clone https://github.com/[ユーザー名]/kojin-kicho-agent.git
+cd kojin-kicho-agent
+claude</code></pre>
+    <p>初期設定のあとは「今月の記帳を進めて」と話しかけるだけで、3つの段階を順に案内します。</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>あなたのデータについて</h2>
+    <p>帳簿と資料は freee の中に置きます。このリポジトリには、あなたの取引データを保存しません。</p>
+    <p>受け取った資料（<code>inbox/</code>）、整理した資料（<code>archive/</code>）、台帳やメモ（<code>data/</code>）は Git の管理から外してあるので、誤って公開されることはありません。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="notice">
+      <h2>ご利用の前にお読みください</h2>
+      <ul>
+        <li>このエージェントは記帳と書類の準備をお手伝いするもので、税務の助言ではありません。</li>
+        <li>判断が必要なところは「確認事項」としてまとめます。ご自身で確認するか、税理士に相談してください。</li>
+        <li>申告の内容の最終的な責任は、申告するご本人にあります。</li>
+        <li>MIT License で公開しています。無保証です。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>作った人</h2>
+    <p>[作者名]（[肩書き・ひとこと紹介]）</p>
+    <p>不具合や改善のご提案は、<a href="https://github.com/[ユーザー名]/kojin-kicho-agent/issues">GitHub の Issues</a> へお寄せください。[ご相談の窓口：載せる場合はここにリンク]</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2027 [作者名]　｜　Claude は Anthropic の、freee は freee株式会社の商標または登録商標です。このプロジェクトは両社の公式のものではありません。</p>
+  </div>
+</footer>
+
+</body>
+</html>
