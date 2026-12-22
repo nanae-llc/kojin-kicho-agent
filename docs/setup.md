@@ -7,7 +7,7 @@
 
 ## 2. このリポジトリを複製する
 ```
-git clone https://github.com/[ユーザー名]/kojin-kicho-agent.git
+git clone https://github.com/nanae-llc/kojin-kicho-agent.git
 cd kojin-kicho-agent
 ```
 
